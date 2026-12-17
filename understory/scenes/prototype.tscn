@@ -1,0 +1,376 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/prototype.gd" id="1_proto"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stand"]
+size = Vector2(20, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crouch"]
+size = Vector2(20, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2200, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_log"]
+size = Vector2(120, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_root"]
+size = Vector2(180, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 56.0
+
+[node name="Prototype" type="Node2D"]
+script = ExtResource("1_proto")
+
+[node name="Parallax" type="Node2D" parent="."]
+
+[node name="Sky" type="ColorRect" parent="Parallax"]
+offset_right = 2400.0
+offset_bottom = 760.0
+color = Color(0.05, 0.08, 0.1, 1)
+
+[node name="FarCanopy" type="Polygon2D" parent="Parallax"]
+color = Color(0.1, 0.16, 0.16, 0.9)
+polygon = PackedVector2Array(0,180, 120,120, 260,170, 420,90, 620,150, 820,80, 1040,140, 1260,70, 1500,130, 1760,90, 2000,150, 2240,100, 2400,140, 2400,0, 0,0)
+
+[node name="FarCanopy2" type="Polygon2D" parent="Parallax"]
+color = Color(0.08, 0.13, 0.14, 0.95)
+polygon = PackedVector2Array(0,260, 140,210, 280,250, 460,170, 700,240, 920,170, 1160,230, 1400,160, 1640,220, 1880,170, 2120,230, 2400,190, 2400,0, 0,0)
+
+[node name="FarTrunks" type="Node2D" parent="Parallax"]
+modulate = Color(0.12, 0.16, 0.15, 0.75)
+
+[node name="T1" type="Polygon2D" parent="Parallax/FarTrunks"]
+color = Color(0.18, 0.2, 0.18, 1)
+polygon = PackedVector2Array(120,0,170,0,180,720,110,720)
+
+[node name="T2" type="Polygon2D" parent="Parallax/FarTrunks"]
+color = Color(0.16, 0.19, 0.17, 1)
+polygon = PackedVector2Array(420,0,460,0,470,720,410,720)
+
+[node name="T3" type="Polygon2D" parent="Parallax/FarTrunks"]
+color = Color(0.17, 0.2, 0.18, 1)
+polygon = PackedVector2Array(760,0,820,0,835,720,745,720)
+
+[node name="T4" type="Polygon2D" parent="Parallax/FarTrunks"]
+color = Color(0.15, 0.18, 0.17, 1)
+polygon = PackedVector2Array(1120,0,1160,0,1175,720,1105,720)
+
+[node name="T5" type="Polygon2D" parent="Parallax/FarTrunks"]
+color = Color(0.18, 0.2, 0.18, 1)
+polygon = PackedVector2Array(1520,0,1585,0,1600,720,1505,720)
+
+[node name="T6" type="Polygon2D" parent="Parallax/FarTrunks"]
+color = Color(0.16, 0.19, 0.17, 1)
+polygon = PackedVector2Array(1960,0,2010,0,2025,720,1945,720)
+
+[node name="MidHaze" type="Polygon2D" parent="Parallax"]
+color = Color(0.12, 0.2, 0.2, 0.25)
+polygon = PackedVector2Array(0,420, 180,390, 360,430, 620,380, 900,430, 1200,390, 1500,440, 1800,400, 2100,440, 2400,410, 2400,760, 0,760)
+
+[node name="BackVines" type="Node2D" parent="Parallax"]
+modulate = Color(0.22, 0.3, 0.26, 0.45)
+
+[node name="V1" type="Polygon2D" parent="Parallax/BackVines"]
+color = Color(0.3, 0.4, 0.32, 1)
+polygon = PackedVector2Array(560,0,568,0,572,280,580,340,574,420,566,420,560,340,554,280)
+
+[node name="V2" type="Polygon2D" parent="Parallax/BackVines"]
+color = Color(0.28, 0.38, 0.3, 1)
+polygon = PackedVector2Array(980,0,986,0,990,240,1000,320,994,400,986,400,980,320,974,240)
+
+[node name="V3" type="Polygon2D" parent="Parallax/BackVines"]
+color = Color(0.28, 0.38, 0.3, 1)
+polygon = PackedVector2Array(1700,0,1708,0,1712,260,1720,360,1712,460,1704,460,1698,360,1694,260)
+
+[node name="Darkness" type="ColorRect" parent="."]
+offset_right = 1700.0
+offset_bottom = 760.0
+color = Color(0.01, 0.02, 0.03, 0.45)
+
+[node name="DarknessRight" type="ColorRect" parent="."]
+offset_left = 1700.0
+offset_right = 2400.0
+offset_bottom = 760.0
+color = Color(0.01, 0.02, 0.03, 0.15)
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 36.0
+offset_right = 900.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.82, 0.86, 0.8, 0.9)
+text = "Movement prototype (dark intro idea)
+A/D move · Space jump (hold in air = glide) · Shift run · Ctrl crouch · E interact · M map · R reset
+Bump the trunk, jump the log, crouch under the root, climb to the nest, glide to Em's glow."
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(120, 560)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(1100, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorVisual" type="Polygon2D" parent="Floor"]
+color = Color(0.16, 0.22, 0.18, 1)
+polygon = PackedVector2Array(-1100,-40, -760,-46, -420,-38, -120,-48, 220,-40, 560,-50, 860,-42, 1100,-46, 1100,60, -1100,60)
+
+[node name="FloorTop" type="Polygon2D" parent="Floor"]
+color = Color(0.28, 0.4, 0.3, 1)
+polygon = PackedVector2Array(-1100,-40, -980,-44, -860,-38, -700,-46, -560,-40, -420,-38, -300,-44, -160,-39, -40,-46, 80,-40, 220,-40, 360,-46, 500,-40, 640,-48, 760,-42, 900,-48, 1020,-42, 1100,-46, 1100,-34, 980,-32, 860,-36, 720,-34, 560,-38, 420,-34, 280,-38, 140,-34, 0,-38, -140,-34, -280,-38, -420,-32, -560,-34, -700,-32, -860,-34, -1000,-32, -1100,-36)
+
+[node name="Moss" type="Node2D" parent="Floor"]
+
+[node name="M1" type="Polygon2D" parent="Floor/Moss"]
+position = Vector2(-700, -44)
+color = Color(0.36, 0.56, 0.36, 0.8)
+polygon = PackedVector2Array(0,0, 18,-6, 40,-2, 62,-8, 80,0, 60,4, 30,5, 10,3)
+
+[node name="M2" type="Polygon2D" parent="Floor/Moss"]
+position = Vector2(-100, -42)
+color = Color(0.32, 0.52, 0.34, 0.8)
+polygon = PackedVector2Array(0,0, 22,-5, 46,-2, 70,-7, 90,0, 64,4, 32,6, 12,3)
+
+[node name="M3" type="Polygon2D" parent="Floor/Moss"]
+position = Vector2(520, -46)
+color = Color(0.34, 0.54, 0.34, 0.8)
+polygon = PackedVector2Array(0,0, 20,-6, 44,-2, 66,-8, 88,0, 62,4, 30,5, 10,3)
+
+[node name="TrunkWall" type="StaticBody2D" parent="."]
+position = Vector2(460, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrunkWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="Polygon2D" parent="TrunkWall"]
+color = Color(0.24, 0.18, 0.14, 1)
+polygon = PackedVector2Array(-24,-20, -10,-28, 8,-26, 24,-18, 22,20, -22,20)
+
+[node name="VisualTop" type="Polygon2D" parent="TrunkWall"]
+color = Color(0.34, 0.46, 0.32, 0.9)
+polygon = PackedVector2Array(-26,-20, -12,-30, 6,-28, 26,-20, 10,-16, -10,-16)
+
+[node name="Label" type="Label" parent="TrunkWall"]
+offset_left = -28.0
+offset_top = -52.0
+offset_right = 50.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(0.75, 0.8, 0.72, 0.8)
+text = "bump"
+
+[node name="Log" type="StaticBody2D" parent="."]
+position = Vector2(760, 602)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Log"]
+shape = SubResource("RectangleShape2D_log")
+
+[node name="Visual" type="Polygon2D" parent="Log"]
+color = Color(0.28, 0.21, 0.15, 1)
+polygon = PackedVector2Array(-64,-16, -20,-22, 30,-20, 64,-14, 60,18, -60,18)
+
+[node name="VisualMoss" type="Polygon2D" parent="Log"]
+color = Color(0.32, 0.48, 0.3, 0.85)
+polygon = PackedVector2Array(-58,-16, -20,-22, 24,-20, 58,-15, 40,-10, 0,-12, -36,-10)
+
+[node name="LowRoot" type="StaticBody2D" parent="."]
+position = Vector2(1180, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowRoot"]
+shape = SubResource("RectangleShape2D_root")
+
+[node name="Visual" type="Polygon2D" parent="LowRoot"]
+color = Color(0.24, 0.19, 0.15, 1)
+polygon = PackedVector2Array(-94,-12, -40,-18, 20,-16, 94,-10, 90,15, -90,15)
+
+[node name="Hanging" type="Polygon2D" parent="LowRoot"]
+color = Color(0.28, 0.38, 0.28, 0.8)
+polygon = PackedVector2Array(-70,-12, -66,-12, -64,20, -60,34, -66,34, -72,20)
+
+[node name="Hanging2" type="Polygon2D" parent="LowRoot"]
+color = Color(0.26, 0.36, 0.26, 0.75)
+polygon = PackedVector2Array(40,-10, 44,-10, 46,18, 50,30, 44,30, 38,16)
+
+[node name="RootLabel" type="Label" parent="LowRoot"]
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 80.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(0.75, 0.8, 0.72, 0.8)
+text = "crouch under"
+
+[node name="Step" type="StaticBody2D" parent="."]
+position = Vector2(1480, 592)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step"]
+shape = SubResource("RectangleShape2D_log")
+
+[node name="Visual" type="Polygon2D" parent="Step"]
+color = Color(0.2, 0.26, 0.2, 1)
+polygon = PackedVector2Array(-64,-16, -10,-22, 40,-20, 64,-14, 60,18, -60,18)
+
+[node name="VisualMoss" type="Polygon2D" parent="Step"]
+color = Color(0.34, 0.52, 0.34, 0.85)
+polygon = PackedVector2Array(-58,-16, -10,-22, 40,-18, 58,-14, 30,-10, -20,-10)
+
+[node name="NestLift" type="StaticBody2D" parent="."]
+position = Vector2(1540, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NestLift"]
+shape = SubResource("RectangleShape2D_log")
+
+[node name="Visual" type="Polygon2D" parent="NestLift"]
+color = Color(0.22, 0.24, 0.19, 1)
+polygon = PackedVector2Array(-64,-16, -10,-22, 40,-20, 64,-14, 60,18, -60,18)
+
+[node name="VisualMoss" type="Polygon2D" parent="NestLift"]
+color = Color(0.34, 0.5, 0.32, 0.85)
+polygon = PackedVector2Array(-58,-16, -10,-22, 40,-18, 58,-14, 30,-10, -20,-10)
+
+[node name="HighNest" type="StaticBody2D" parent="."]
+position = Vector2(1720, 410)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighNest"]
+shape = SubResource("RectangleShape2D_log")
+
+[node name="Visual" type="Polygon2D" parent="HighNest"]
+color = Color(0.24, 0.26, 0.2, 1)
+polygon = PackedVector2Array(-64,-16, -10,-22, 40,-20, 64,-14, 60,18, -60,18)
+
+[node name="VisualMoss" type="Polygon2D" parent="HighNest"]
+color = Color(0.4, 0.58, 0.36, 0.9)
+polygon = PackedVector2Array(-58,-16, -10,-22, 40,-18, 58,-14, 30,-10, -20,-10)
+
+[node name="NestLeaf" type="Polygon2D" parent="HighNest"]
+color = Color(0.28, 0.46, 0.3, 0.85)
+polygon = PackedVector2Array(58,-10, 88,-22, 106,-10, 90,2, 62,6)
+
+[node name="Label" type="Label" parent="HighNest"]
+offset_left = -92.0
+offset_top = -50.0
+offset_right = 140.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(0.8, 0.88, 0.72, 0.85)
+text = "high nest: jump off, hold Space"
+
+[node name="EmGlowOuter" type="Polygon2D" parent="."]
+position = Vector2(1880, 520)
+color = Color(1, 0.88, 0.5, 0.08)
+polygon = PackedVector2Array(-90,0,-64,-64,0,-90,64,-64,90,0,64,64,0,90,-64,64)
+
+[node name="EmGlow" type="Polygon2D" parent="."]
+position = Vector2(1880, 520)
+color = Color(1, 0.9, 0.55, 0.18)
+polygon = PackedVector2Array(-48,0,-34,-34,0,-48,34,-34,48,0,34,34,0,48,-34,34)
+
+[node name="Em" type="Polygon2D" parent="."]
+position = Vector2(1880, 520)
+color = Color(1, 0.93, 0.72, 0.95)
+polygon = PackedVector2Array(-8, 0, 0, -6, 8, 0, 0, 6)
+
+[node name="EmCore" type="Polygon2D" parent="Em"]
+color = Color(1, 0.98, 0.9, 1)
+polygon = PackedVector2Array(-2,0, 0,-2, 2,0, 0,2)
+
+[node name="InteractZone" type="Area2D" parent="."]
+position = Vector2(1880, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Foreground" type="Node2D" parent="."]
+
+[node name="FgLeaf1" type="Polygon2D" parent="Foreground"]
+color = Color(0.06, 0.1, 0.09, 0.75)
+polygon = PackedVector2Array(-20,520, 120,560, 180,620, 120,760, -20,760)
+
+[node name="FgLeaf2" type="Polygon2D" parent="Foreground"]
+color = Color(0.05, 0.09, 0.08, 0.72)
+polygon = PackedVector2Array(2320,420, 2400,380, 2400,760, 2240,760, 2280,620)
+
+[node name="FgVine" type="Polygon2D" parent="Foreground"]
+color = Color(0.08, 0.13, 0.11, 0.55)
+polygon = PackedVector2Array(1360,0, 1372,0, 1368,180, 1380,260, 1370,360, 1358,360, 1350,260, 1354,180)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 560)
+script = ExtResource("2_player")
+
+[node name="StandShape" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_stand")
+
+[node name="CrouchShape" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_crouch")
+disabled = true
+
+[node name="HeadCheck" type="RayCast2D" parent="Player"]
+position = Vector2(0, -10)
+target_position = Vector2(0, -28)
+enabled = true
+
+[node name="Body" type="Polygon2D" parent="Player"]
+color = Color(0.82, 0.86, 0.92, 1)
+polygon = PackedVector2Array(-10, -24, 10, -24, 12, 20, -12, 20)
+
+[node name="Cloak" type="Polygon2D" parent="Player/Body"]
+color = Color(0.34, 0.44, 0.5, 0.9)
+polygon = PackedVector2Array(-10,-10, -2,-14, 2,-8, -8,20, -14,16)
+
+[node name="Eye" type="Polygon2D" parent="Player/Body"]
+color = Color(0.1, 0.12, 0.16, 1)
+polygon = PackedVector2Array(2, -14, 8, -14, 8, -10, 2, -10)
+
+[node name="Wing" type="Polygon2D" parent="Player/Body"]
+visible = false
+color = Color(0.62, 0.82, 0.7, 0.85)
+polygon = PackedVector2Array(-8, -4, -28, -10, -34, -2, -26, 8, -10, 6)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -60)
+zoom = Vector2(1.2, 1.2)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="State" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 980.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.84, 0.9, 0.84, 0.95)
+text = "state: idle"
+
+[node name="Prompt" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 660.0
+offset_right = 900.0
+offset_bottom = 700.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.72, 0.95)
+text = ""
+
+[node name="MapOverlay" type="ColorRect" parent="HUD"]
+visible = false
+offset_left = 340.0
+offset_top = 120.0
+offset_right = 940.0
+offset_bottom = 520.0
+color = Color(0.05, 0.07, 0.1, 0.92)
+
+[node name="MapLabel" type="Label" parent="HUD/MapOverlay"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 560.0
+offset_bottom = 360.0
+text = "MAP (prototype)
+
+[spawn] -- trunk -- log -- low root -- step -- nest -- [Em glow]
+
+No real map system yet.
+Press M to close."

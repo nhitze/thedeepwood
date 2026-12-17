@@ -1,0 +1,21 @@
+# Godot 4 editor cache / imported resources
+.godot/
+
+# Godot export credentials
+export_presets.cfg
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.ssh/
+.aws/
+
+# macOS
+.DS_Store
